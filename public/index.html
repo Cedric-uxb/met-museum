@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -141,22 +141,23 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
 <div id="progress"></div>
 
 <nav id="navbar">
-  <a href="#" class="logo">THE MET</a>
+  <a href="#home" class="logo">THE MET</a>
   <ul class="nav-links">
-    <li><a href="#about">关于</a></li>
-    <li><a href="#collections">馆藏</a></li>
-    <li><a href="#greek">希腊艺术</a></li>
-    <li><a href="#visit">参观</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#greek">Greek Art</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="#booking">Reserve</a></li>
   </ul>
 </nav>
 
-<section class="hero">
+<section class="hero" id="home">
   <canvas id="particles"></canvas>
   <div class="hero-content">
     <div class="hero-sub">EST. 1870 · NEW YORK</div>
-    <h1 class="hero-title" id="heroTitle">大都会艺术博物馆</h1>
-    <p class="hero-desc">跨越五千年的艺术长河，从古典文明的永恒之美到当代艺术的先锋探索，在这里与人类文明对话</p>
-    <a href="#collections" class="hero-btn">探索馆藏</a>
+    <h1 class="hero-title" id="heroTitle">The Metropolitan Museum of Art</h1>
+    <p class="hero-desc">Explore 5,000 years of art, from the enduring beauty of classical civilizations to the restless energy of modern and contemporary work.</p>
+    <a href="#collections" class="hero-btn">Explore the Collection</a>
   </div>
   <div class="scroll-ind">↓</div>
 </section>
@@ -164,7 +165,7 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
 <section class="about" id="about">
   <div class="section-head reveal">
     <span class="section-label">ABOUT THE MUSEUM</span>
-    <h2 class="section-title">艺术的殿堂</h2>
+    <h2 class="section-title">A House for World Art</h2>
     <div class="greek-line"></div>
   </div>
   <div class="about-grid">
@@ -173,13 +174,13 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
       <div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 80 L20 30 L30 20 L70 20 L80 30 L80 80 Z M25 80 L25 35 L75 35 L75 80 M35 80 L35 50 L45 50 L45 80 M55 80 L55 50 L65 50 L65 80"/></svg></div>
     </div>
     <div class="about-text reveal d2">
-      <h3>五千年的文明对话</h3>
-      <p>大都会艺术博物馆坐落于纽约第五大道，是美国最大的艺术博物馆。自1870年创立以来，这里收藏了超过二百万件跨越五千年的艺术珍品。</p>
-      <p>博物馆的建筑本身即是一件艺术品。宏伟的台阶与柱廊让人仿佛置身于古希腊的神庙之中，完美诠释了"艺术殿堂"的真谛。</p>
+      <h3>Five Thousand Years in Conversation</h3>
+      <p>The Metropolitan Museum of Art sits on Fifth Avenue in New York City and is one of the world's great art museums. Since its founding in 1870, it has grown into a collection spanning more than two million works.</p>
+      <p>The building itself feels ceremonial: broad steps, classical columns, and galleries that frame art as a living record of human imagination.</p>
       <div class="stats">
-        <div class="stat"><h4 class="counter" data-target="1870">0</h4><span>创立年份</span></div>
-        <div class="stat"><h4 class="counter" data-target="200">0</h4><span>万件藏品</span></div>
-        <div class="stat"><h4 class="counter" data-target="5000">0</h4><span>年历史跨度</span></div>
+        <div class="stat"><h4 class="counter" data-target="1870">0</h4><span>Founded</span></div>
+        <div class="stat"><h4 class="counter" data-target="200">0</h4><span>Million+ Works</span></div>
+        <div class="stat"><h4 class="counter" data-target="5000">0</h4><span>Years of History</span></div>
       </div>
     </div>
   </div>
@@ -188,8 +189,8 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
 <section class="collections" id="collections">
   <div class="section-head reveal">
     <span class="section-label">COLLECTIONS</span>
-    <h2 class="section-title">珍贵馆藏</h2>
-    <p class="section-desc">从古代文明到现代大师，探索人类创造力的巅峰之作</p>
+    <h2 class="section-title">Highlights from the Collection</h2>
+    <p class="section-desc">From ancient civilizations to modern masters, explore the range of human creativity across time.</p>
   </div>
   <div class="col-grid" id="colGrid"></div>
 </section>
@@ -197,7 +198,7 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
 <section class="greek-art" id="greek">
   <div class="section-head reveal">
     <span class="section-label">GREEK & ROMAN ART</span>
-    <h2 class="section-title">古典之美</h2>
+    <h2 class="section-title">Classical Beauty</h2>
     <div class="greek-line"></div>
   </div>
   <div class="greek-wrap">
@@ -207,10 +208,10 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
       <div class="greek-sub img-box"><img id="greek3-img" alt="Roman Architecture"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 80 L15 40 L50 20 L85 40 L85 80 M25 80 L25 45 L40 45 L40 80 M60 80 L60 45 L75 45 L75 80 M15 40 L85 40"/></svg></div></div>
     </div>
     <div class="greek-txt reveal d2">
-      <h3>希腊与罗马艺术展厅</h3>
-      <p>大都会博物馆拥有西半球最全面的古希腊与古罗马艺术收藏。从新石器时代的基克拉泽斯群岛大理石雕像，到罗马帝国时期的精美马赛克，这里呈现了古典文明的艺术演变。</p>
-      <div class="greek-quote">"认识你自己" —— 德尔斐阿波罗神庙箴言。希腊艺术不仅追求外在的完美比例，更探索人性的深度与灵魂的崇高。</div>
-      <p>展厅中央矗立着罗马时期的大理石雕像，周围环绕着彩绘陶瓶与青铜兵器。金色的灯光映照在白色大理石上，仿佛将观众带回雅典卫城的黄金时代。</p>
+      <h3>Greek and Roman Galleries</h3>
+      <p>The Met holds one of the most comprehensive collections of ancient Greek and Roman art in the Western Hemisphere, from Cycladic marble figures to Roman mosaics, bronze objects, and painted pottery.</p>
+      <div class="greek-quote">"Know thyself" - the Delphic maxim. Greek art sought not only ideal proportion, but also the depth of human character and spirit.</div>
+      <p>Marble sculpture, painted vases, and architectural fragments create a gallery experience that brings the classical world into immediate view.</p>
     </div>
   </div>
 </section>
@@ -218,41 +219,41 @@ footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
 <section class="visit" id="visit">
   <div class="section-head reveal">
     <span class="section-label">PLAN YOUR VISIT</span>
-    <h2 class="section-title">参观指南</h2>
+    <h2 class="section-title">Plan Your Visit</h2>
     <div class="greek-line"></div>
   </div>
   <div class="visit-grid">
-    <div class="v-card reveal"><div class="v-icon">◈</div><h4>开放时间</h4><p>周日至周二<br>10:00 - 17:00<br>周五六延至 21:00</p></div>
-    <div class="v-card reveal d1"><div class="v-icon">◎</div><h4>门票信息</h4><p>成人 $30<br>长者 $22<br>学生 $17<br>12岁以下免费</p></div>
-    <div class="v-card reveal d2"><div class="v-icon">✦</div><h4>交通指南</h4><p>第五大道1000号<br>地铁4/5/6线至86街<br>公交M1/M2/M3/M4</p></div>
-    <div class="v-card reveal d3"><div class="v-icon">❖</div><h4>会员服务</h4><p>无限次免费参观<br>专属预览通道<br>会员专属讲座</p></div>
+    <div class="v-card reveal"><div class="v-icon">◈</div><h4>Hours</h4><p>Sunday-Tuesday<br>10:00 AM-5:00 PM<br>Friday-Saturday until 9:00 PM</p></div>
+    <div class="v-card reveal d1"><div class="v-icon">◎</div><h4>Admission</h4><p>Adults $30<br>Seniors $22<br>Students $17<br>Children under 12 free</p></div>
+    <div class="v-card reveal d2"><div class="v-icon">✦</div><h4>Location</h4><p>1000 Fifth Avenue<br>Subway 4/5/6 to 86th St<br>Buses M1/M2/M3/M4</p></div>
+    <div class="v-card reveal d3"><div class="v-icon">❖</div><h4>Membership</h4><p>Unlimited admission<br>Member previews<br>Special programs</p></div>
   </div>
 </section>
 
 <section class="booking" id="booking">
   <div class="section-head reveal">
     <span class="section-label">RESERVATION</span>
-    <h2 class="section-title">预约参观</h2>
+    <h2 class="section-title">Reserve a Visit</h2>
     <div class="greek-line"></div>
   </div>
   <form class="booking-form reveal d1" id="bookingForm">
-    <div class="form-group"><label>姓名 / NAME</label><input type="text" name="name" required placeholder="请输入您的姓名"></div>
-    <div class="form-group"><label>邮箱 / EMAIL</label><input type="email" name="email" required placeholder="your@email.com"></div>
-    <div class="form-group"><label>参观日期 / DATE</label><input type="date" name="visit_date" required></div>
-    <div class="form-group"><label>票种 / TICKET</label><select name="ticket_type"><option value="general">成人票 Adult ($30)</option><option value="senior">长者票 Senior ($22)</option><option value="student">学生票 Student ($17)</option><option value="member">会员 Member (Free)</option></select></div>
-    <button type="submit" class="submit-btn">确认预约 SUBMIT</button>
+    <div class="form-group"><label>Name</label><input type="text" name="name" required placeholder="Your name"></div>
+    <div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="your@email.com"></div>
+    <div class="form-group"><label>Visit Date</label><input type="date" name="visit_date" required></div>
+    <div class="form-group"><label>Ticket Type</label><select name="ticket_type"><option value="general">Adult ($30)</option><option value="senior">Senior ($22)</option><option value="student">Student ($17)</option><option value="member">Member (Free)</option></select></div>
+    <button type="submit" class="submit-btn">Submit Reservation</button>
     <div class="form-msg" id="formMsg"></div>
   </form>
 </section>
 
 <footer>
   <div class="foot-wrap">
-    <div class="foot-brand"><h2>THE MET</h2><p>大都会艺术博物馆致力于收藏、保护、展示跨越文化与时代的卓越艺术作品，激发公众的灵感与教育。</p></div>
-    <div class="foot-col"><h4>探索</h4><ul><li><a href="#">馆藏搜索</a></li><li><a href="#">特展预告</a></li><li><a href="#">数字出版物</a></li></ul></div>
-    <div class="foot-col"><h4>参与</h4><ul><li><a href="#">会员加入</a></li><li><a href="#">志愿者计划</a></li><li><a href="#">捐赠支持</a></li></ul></div>
-    <div class="foot-col"><h4>联系</h4><ul><li><a href="#">常见问题</a></li><li><a href="#">媒体中心</a></li><li><a href="#">隐私政策</a></li></ul></div>
+    <div class="foot-brand"><h2>THE MET</h2><p>The Metropolitan Museum of Art collects, preserves, studies, and presents outstanding works of art across cultures and time.</p></div>
+    <div class="foot-col"><h4>Explore</h4><ul><li><a href="https://www.metmuseum.org/art/collection?lang=en" target="_blank" rel="noreferrer">Collection Search</a></li><li><a href="https://www.metmuseum.org/exhibitions?location=main" target="_blank" rel="noreferrer">Exhibitions</a></li><li><a href="https://www.metmuseum.org/met-publications" target="_blank" rel="noreferrer">MetPublications</a></li></ul></div>
+    <div class="foot-col"><h4>Join</h4><ul><li><a href="https://store.metmuseum.org/membership" target="_blank" rel="noreferrer">Membership</a></li><li><a href="https://www.metmuseum.org/support/volunteer/museum-department-volunteer-program" target="_blank" rel="noreferrer">Volunteer</a></li><li><a href="https://store.metmuseum.org/support-the-met-donations" target="_blank" rel="noreferrer">Donate</a></li></ul></div>
+    <div class="foot-col"><h4>Contact</h4><ul><li><a href="https://www.metmuseum.org/join-and-give/membership/faqs" target="_blank" rel="noreferrer">FAQs</a></li><li><a href="https://www.metmuseum.org/press" target="_blank" rel="noreferrer">Press</a></li><li><a href="https://www.metmuseum.org/policies/privacy-policy" target="_blank" rel="noreferrer">Privacy Policy</a></li></ul></div>
   </div>
-  <div class="foot-bot"> 大都会艺术博物馆 · THE METROPOLITAN MUSEUM OF ART</div>
+  <div class="foot-bot">THE METROPOLITAN MUSEUM OF ART</div>
 </footer>
 
 <script>
@@ -272,14 +273,14 @@ const cvs=document.getElementById('particles'),ctx=cvs.getContext('2d');let pts=
 function rsz(){cvs.width=window.innerWidth;cvs.height=window.innerHeight;}rsz();window.addEventListener('resize',rsz);
 class Pt{constructor(){this.reset();}reset(){this.x=Math.random()*cvs.width;this.y=Math.random()*cvs.height;this.s=Math.random()*2+0.5;this.vx=(Math.random()-0.5)*0.4;this.vy=(Math.random()-0.5)*0.4;this.o=Math.random()*0.4+0.1;}update(){this.x+=this.vx;this.y+=this.vy;const dx=mx-this.x,dy=my-this.y;if(Math.sqrt(dx*dx+dy*dy)<120){this.x-=dx*0.008;this.y-=dy*0.008;}if(this.x<0||this.x>cvs.width||this.y<0||this.y>cvs.height)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(201,169,97,${this.o})`;ctx.fill();}}
 for(let i=0;i<70;i++)pts.push(new Pt());function anm(){ctx.clearRect(0,0,cvs.width,cvs.height);pts.forEach(p=>{p.update();p.draw();});requestAnimationFrame(anm);}anm();window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});}));
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){const target=this.getAttribute('href');if(!target||target==='#')return;const el=document.querySelector(target);if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth'});}}));
 
-// ========== API 交互 ==========
-async function loadCollections(){try{const r=await fetch('/api/collections'),j=await r.json(),g=document.getElementById('colGrid');if(!j.data)return;g.innerHTML=j.data.map((c,i)=>`<div class="col-card img-box reveal ${i%3===1?'d1':i%3===2?'d2':''}"><img src="${c.image_url}" alt="${c.title}" onload="this.classList.add('loaded')" onerror="this.style.display='none'"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="35" r="15"/><path d="M35 80 Q50 50 65 80 M30 80 L70 80"/></svg></div><div class="col-overlay"><div class="col-num">0${c.id}</div><h3 class="col-name">${c.title}</h3><p class="col-desc">${c.description}</p></div></div>`).join('');g.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));}catch(e){console.error(e);}}
+// ========== API interactions ==========
+async function loadCollections(){try{const r=await fetch('/api/collections'),j=await r.json(),g=document.getElementById('colGrid');if(!j.data)return;g.innerHTML=j.data.map((c,i)=>{const title=c.title_en||c.title;const description=c.description_en||c.description;return `<div class="col-card img-box reveal ${i%3===1?'d1':i%3===2?'d2':''}"><img src="${c.image_url}" alt="${title}" onload="this.classList.add('loaded')" onerror="this.style.display='none'"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="35" r="15"/><path d="M35 80 Q50 50 65 80 M30 80 L70 80"/></svg></div><div class="col-overlay"><div class="col-num">0${c.id}</div><h3 class="col-name">${title}</h3><p class="col-desc">${description}</p></div></div>`}).join('');g.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));}catch(e){console.error(e);}}
 
 async function loadGreekImages(){const qs=[{id:'greek1-img',q:'marble statue greek roman'},{id:'greek2-img',q:'greek vase amphora'},{id:'greek3-img',q:'roman architecture temple'}];for(const item of qs){try{const s=await fetch(`/api/met/search?q=${encodeURIComponent(item.q)}`),j=await s.json();if(j.data?.objectIDs?.length){const o=await(await fetch(`/api/met/object/${j.data.objectIDs[0]}`)).json();const u=o.data?.primaryImageSmall||o.data?.primaryImage;if(u){const img=document.getElementById(item.id);img.src=u;img.onload=()=>img.classList.add('loaded');}}}catch(e){console.log('fallback for',item.id);}}}
 
-document.getElementById('bookingForm').addEventListener('submit',async(e)=>{e.preventDefault();const f=e.target,d={name:f.name.value,email:f.email.value,visit_date:f.visit_date.value,ticket_type:f.ticket_type.value};const m=document.getElementById('formMsg');m.textContent='提交中...';try{const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(j.success){m.textContent=`预约成功！预约号：#${j.bookingId}`;m.style.color='#4ade80';f.reset();}else{m.textContent='失败：'+j.error;m.style.color='#f87171';}}catch(err){m.textContent='网络错误';m.style.color='#f87171';}});
+document.getElementById('bookingForm').addEventListener('submit',async(e)=>{e.preventDefault();const f=e.target,d={name:f.name.value,email:f.email.value,visit_date:f.visit_date.value,ticket_type:f.ticket_type.value};const m=document.getElementById('formMsg');m.textContent='Submitting...';try{const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(j.success){m.textContent=`Reservation confirmed. Confirmation #${j.bookingId}`;m.style.color='#4ade80';f.reset();}else{m.textContent='Error: '+j.error;m.style.color='#f87171';}}catch(err){m.textContent='Network error';m.style.color='#f87171';}});
 
 document.addEventListener('DOMContentLoaded',()=>{loadCollections();loadGreekImages();fetch('/api/met/search?q=metropolitan museum exterior facade').then(r=>r.json()).then(async j=>{if(j.data?.objectIDs?.length){const o=await(await fetch(`/api/met/object/${j.data.objectIDs[0]}`)).json();const u=o.data?.primaryImageSmall;if(u){const img=document.getElementById('about-img');img.src=u;img.onload=()=>img.classList.add('loaded');}}}).catch(()=>{});});
 </script>

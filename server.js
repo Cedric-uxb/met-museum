@@ -3,12 +3,12 @@ const fs = require('fs');
 const path = require('path');
 const https = require('https');
 
-const DEFAULT_PORT = 8080; // 避开 3000，避免浏览器 HSTS
+const DEFAULT_PORT = 8080; // Avoid 3000 to reduce localhost HSTS issues.
 const PORT = Number.parseInt(process.env.PORT || String(DEFAULT_PORT), 10) || DEFAULT_PORT;
 const HOST = process.env.HOST || '127.0.0.1';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
-// 检查前端文件是否存在
+// Check that the frontend entry exists.
 const indexPath = path.join(PUBLIC_DIR, 'index.html');
 console.log('Checking frontend file:', indexPath);
 console.log('File exists:', fs.existsSync(indexPath));
@@ -19,14 +19,14 @@ if (!fs.existsSync(indexPath)) {
   process.exit(1);
 }
 
-// 内存数据库
+// In-memory data store.
 let collections = [
-  { id: 1, title: '希腊与罗马艺术', title_en: 'Greek & Roman Art', description: '从新石器时代至罗马帝国时期，涵盖雕塑、陶瓶与青铜器，古典美学的永恒典范', category: 'ancient', image_url: 'https://images.unsplash.com/photo-1545989253-02cc26577f88?q=80&w=800&auto=format&fit=crop', object_id: 248904, era: '公元前900年-公元330年', sort_order: 1 },
-  { id: 2, title: '古埃及艺术', title_en: 'Egyptian Art', description: '丹铎神庙与法老时代的永恒艺术，见证尼罗河畔的辉煌文明', category: 'ancient', image_url: 'https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?q=80&w=800&auto=format&fit=crop', object_id: 544864, era: '公元前3000年-公元4世纪', sort_order: 2 },
-  { id: 3, title: '欧洲绘画', title_en: 'European Paintings', description: '从文艺复兴到印象派，梵高、维米尔与德加的传世杰作', category: 'painting', image_url: 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?q=80&w=800&auto=format&fit=crop', object_id: 436532, era: '13世纪-19世纪', sort_order: 3 },
-  { id: 4, title: '亚洲艺术', title_en: 'Asian Art', description: '中国青铜器、日本浮世绘与东南亚佛像的东方美学', category: 'asian', image_url: 'https://images.unsplash.com/photo-1577720580479-7d839d829c73?q=80&w=800&auto=format&fit=crop', object_id: 39735, era: '公元前3000年-现代', sort_order: 4 },
-  { id: 5, title: '伊斯兰艺术', title_en: 'Islamic Art', description: '精美的地毯、陶瓷与书法，展现阿拉伯世界的几何之美', category: 'islamic', image_url: 'https://images.unsplash.com/photo-1580136608260-4eb11f4b64fe?q=80&w=800&auto=format&fit=crop', object_id: 451725, era: '7世纪-19世纪', sort_order: 5 },
-  { id: 6, title: '现当代艺术', title_en: 'Modern & Contemporary', description: '毕加索、波洛克与沃霍尔，二十世纪艺术的先锋革命', category: 'modern', image_url: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?q=80&w=800&auto=format&fit=crop', object_id: 489992, era: '1900年至今', sort_order: 6 }
+  { id: 1, title: 'Greek and Roman Art', title_en: 'Greek and Roman Art', description: 'Sculpture, painted pottery, bronze objects, and classical ideals from the Neolithic era through the Roman Empire.', category: 'ancient', image_url: 'https://images.unsplash.com/photo-1545989253-02cc26577f88?q=80&w=800&auto=format&fit=crop', object_id: 248904, era: '900 BCE-330 CE', sort_order: 1 },
+  { id: 2, title: 'Egyptian Art', title_en: 'Egyptian Art', description: 'Monumental works, temple architecture, and objects from the world of the pharaohs along the Nile.', category: 'ancient', image_url: 'https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?q=80&w=800&auto=format&fit=crop', object_id: 544864, era: '3000 BCE-4th century CE', sort_order: 2 },
+  { id: 3, title: 'European Paintings', title_en: 'European Paintings', description: 'Masterpieces from the Renaissance through Impressionism, including works associated with Vermeer, Degas, and Van Gogh.', category: 'painting', image_url: 'https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?q=80&w=800&auto=format&fit=crop', object_id: 436532, era: '13th-19th century', sort_order: 3 },
+  { id: 4, title: 'Asian Art', title_en: 'Asian Art', description: 'Bronzes, prints, ceramics, sculpture, and sacred objects from across East, South, and Southeast Asia.', category: 'asian', image_url: 'https://images.unsplash.com/photo-1577720580479-7d839d829c73?q=80&w=800&auto=format&fit=crop', object_id: 39735, era: '3000 BCE-present', sort_order: 4 },
+  { id: 5, title: 'Islamic Art', title_en: 'Islamic Art', description: 'Carpets, ceramics, calligraphy, metalwork, and architecture shaped by geometry, pattern, and devotion.', category: 'islamic', image_url: 'https://images.unsplash.com/photo-1580136608260-4eb11f4b64fe?q=80&w=800&auto=format&fit=crop', object_id: 451725, era: '7th-19th century', sort_order: 5 },
+  { id: 6, title: 'Modern and Contemporary Art', title_en: 'Modern and Contemporary Art', description: 'A changing field of twentieth- and twenty-first-century art, from modernist experiments to contemporary practice.', category: 'modern', image_url: 'https://images.unsplash.com/photo-1561214115-f2f134cc4912?q=80&w=800&auto=format&fit=crop', object_id: 489992, era: '1900-present', sort_order: 6 }
 ];
 
 let bookings = [];
@@ -69,20 +69,20 @@ const server = http.createServer(async (req, res) => {
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
 
-  // 根路径 -> 前端页面
+  // Root path -> frontend page.
   if (url === '/' || url === '/index.html') {
     serveFile(res, indexPath, 'text/html; charset=utf-8');
     return;
   }
 
-  // API: 馆藏列表
+  // API: collection list.
   if (url === '/api/collections' && method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ success: true, data: collections }));
     return;
   }
 
-  // API: 单个馆藏
+  // API: collection detail.
   const colMatch = url.match(/^\/api\/collections\/(\d+)$/);
   if (colMatch && method === 'GET') {
     const item = collections.find(c => c.id == colMatch[1]);
@@ -91,7 +91,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: Met Museum 代理 - 搜索
+  // API: Met Museum proxy - search.
   const searchMatch = url.match(/^\/api\/met\/search\?q=(.+)$/);
   if (searchMatch && method === 'GET') {
     try {
@@ -105,7 +105,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: Met Museum 代理 - 对象详情
+  // API: Met Museum proxy - object detail.
   const objMatch = url.match(/^\/api\/met\/object\/(\d+)$/);
   if (objMatch && method === 'GET') {
     try {
@@ -119,7 +119,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: 提交预约
+  // API: create a reservation.
   if (url === '/api/bookings' && method === 'POST') {
     let body = '';
     req.on('data', chunk => body += chunk);
@@ -128,7 +128,7 @@ const server = http.createServer(async (req, res) => {
         const data = JSON.parse(body);
         if (!data.name || !data.email || !data.visit_date) {
           res.writeHead(400, { 'Content-Type': 'application/json' });
-          res.end(JSON.stringify({ success: false, error: '请填写完整信息' }));
+          res.end(JSON.stringify({ success: false, error: 'Please complete all required fields.' }));
           return;
         }
         const booking = {
@@ -141,7 +141,7 @@ const server = http.createServer(async (req, res) => {
         };
         bookings.push(booking);
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ success: true, bookingId: booking.id, message: '预约成功' }));
+        res.end(JSON.stringify({ success: true, bookingId: booking.id, message: 'Reservation confirmed.' }));
       } catch (e) {
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: 'Invalid JSON' }));
@@ -150,7 +150,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // API: 查看预约
+  // API: list reservations.
   if (url === '/api/bookings' && method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ success: true, data: bookings }));
