@@ -1,0 +1,11 @@
+{
+  "name": "met-museum",
+  "version": "1.0.0",
+  "description": "A simple Metropolitan Museum demo with a Node.js backend proxy.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": false,
+  "license": "MIT"
+}

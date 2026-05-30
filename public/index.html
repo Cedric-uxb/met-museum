@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Metropolitan Museum of Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+SC:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--marble:#F5F1E8;--marble-dark:#EDE6D6;--gold:#C9A961;--gold-light:#E8D5A3;--blue:#1B365D;--blue-deep:#0F1F38;--bronze:#8B6914;--text:#2C2416;--text-muted:#6B5D4F}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Serif SC',serif;background:var(--marble);color:var(--text);overflow-x:hidden}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--marble-dark)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
+
+.loader{position:fixed;inset:0;background:var(--blue-deep);z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;transition:opacity 1s,visibility 1s}
+.loader.hidden{opacity:0;visibility:hidden}
+.loader-col{width:50px;height:180px;background:linear-gradient(to bottom,var(--gold),var(--bronze));position:relative;animation:rise 1.8s cubic-bezier(0.77,0,0.175,1) forwards;transform-origin:bottom;transform:scaleY(0)}
+.loader-col::before,.loader-col::after{content:'';position:absolute;left:-5px;width:60px;height:12px;background:var(--gold-light);border-radius:2px}
+.loader-col::before{top:-4px}.loader-col::after{bottom:-4px}
+.loader-text{margin-top:30px;font-family:'Cinzel';font-size:13px;letter-spacing:8px;color:var(--gold);opacity:0;animation:fadeIn 1s 1.2s forwards}
+@keyframes rise{to{transform:scaleY(1)}}@keyframes fadeIn{to{opacity:1}}
+
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));z-index:1000;width:0%;transition:width 0.1s}
+
+nav{position:fixed;top:0;width:100%;padding:25px 60px;display:flex;justify-content:space-between;align-items:center;z-index:100;transition:all 0.5s}
+nav.scrolled{background:rgba(245,241,232,0.95);backdrop-filter:blur(20px);padding:15px 60px;box-shadow:0 2px 30px rgba(27,54,93,0.1)}
+.logo{font-family:'Cinzel';font-size:22px;color:var(--marble);text-decoration:none;letter-spacing:3px;transition:color 0.4s;font-weight:600}
+nav.scrolled .logo{color:var(--blue)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:'Cinzel';font-size:13px;letter-spacing:2px;color:var(--marble);text-decoration:none;position:relative;padding:5px 0;transition:0.3s}
+nav.scrolled .nav-links a{color:var(--blue)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--gold);transition:width 0.4s}
+.nav-links a:hover::after{width:100%}
+
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,var(--blue-deep),var(--blue))}
+#particles{position:absolute;inset:0;z-index:1}
+.hero-content{position:relative;z-index:2;text-align:center;color:var(--marble);padding:0 20px;max-width:900px}
+.hero-sub{font-family:'Cinzel';font-size:13px;letter-spacing:8px;color:var(--gold);margin-bottom:25px;opacity:0;transform:translateY(30px);animation:slideUp 1s 2s forwards}
+.hero-title{font-family:'Cinzel';font-size:clamp(36px,7vw,80px);font-weight:400;line-height:1.1;margin-bottom:20px;letter-spacing:4px}
+.hero-title .char{display:inline-block;opacity:0;transform:translateY(50px);animation:charReveal 1s cubic-bezier(0.77,0,0.175,1) forwards}
+.hero-desc{font-size:17px;font-weight:300;max-width:600px;margin:0 auto 40px;line-height:1.8;color:rgba(245,241,232,0.85);opacity:0;animation:slideUp 1s 2.5s forwards}
+.hero-btn{display:inline-block;padding:14px 40px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-family:'Cinzel';font-size:13px;letter-spacing:3px;position:relative;overflow:hidden;transition:0.6s;opacity:0;animation:slideUp 1s 2.8s forwards}
+.hero-btn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:var(--gold);transition:left 0.6s;z-index:-1}
+.hero-btn:hover{color:var(--blue-deep)}.hero-btn:hover::before{left:0}
+.scroll-ind{position:absolute;bottom:35px;left:50%;color:var(--gold);font-size:20px;opacity:0;animation:slideUp 1s 3.2s forwards,bounce 2s 3.5s infinite}
+@keyframes slideUp{to{opacity:1;transform:translateY(0)}}@keyframes charReveal{to{opacity:1;transform:translateY(0)}}@keyframes bounce{0%,20%,50%,80%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-10px)}60%{transform:translateX(-50%) translateY(-5px)}}
+
+section{padding:100px 60px;position:relative}
+.section-head{text-align:center;margin-bottom:70px}
+.section-label{font-family:'Cinzel';font-size:12px;letter-spacing:6px;color:var(--gold);margin-bottom:15px;display:block}
+.section-title{font-family:'Cinzel';font-size:clamp(26px,4vw,44px);color:var(--blue);margin-bottom:20px;font-weight:400}
+.section-desc{color:var(--text-muted);max-width:650px;margin:0 auto;line-height:1.8;font-size:15px}
+.greek-line{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto;opacity:0.6}
+
+.img-box{position:relative;overflow:hidden;background:linear-gradient(135deg,#e8e0d0,#d4c9b8);display:flex;align-items:center;justify-content:center}
+.img-box img{width:100%;height:100%;object-fit:cover;transition:transform 1s,opacity 0.8s;opacity:0}
+.img-box img.loaded{opacity:1}
+.img-box:hover img{transform:scale(1.08)}
+.img-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--bronze);pointer-events:none}
+.img-fallback svg{width:50%;height:50%;opacity:0.2}
+
+.about{background:var(--marble)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1200px;margin:0 auto}
+.about-img{height:550px;box-shadow:0 30px 60px rgba(27,54,93,0.15);border-radius:2px}
+.about-img::after{content:'';position:absolute;inset:15px;border:1px solid var(--gold);pointer-events:none;opacity:0.5;z-index:2}
+.about-text h3{font-family:'Cinzel';font-size:30px;color:var(--blue);margin-bottom:25px;font-weight:400}
+.about-text p{color:var(--text-muted);line-height:2;margin-bottom:18px;font-size:15px}
+.stats{display:flex;gap:50px;margin-top:35px;padding-top:35px;border-top:1px solid rgba(201,169,97,0.3)}
+.stat h4{font-family:'Cinzel';font-size:34px;color:var(--gold);margin-bottom:5px}
+.stat span{font-size:13px;color:var(--text-muted);letter-spacing:2px}
+
+.collections{background:var(--blue-deep);color:var(--marble)}
+.collections .section-title{color:var(--marble)}
+.collections .section-desc{color:rgba(245,241,232,0.7)}
+.col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;max-width:1200px;margin:0 auto}
+.col-card{position:relative;height:420px;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--blue-deep))}
+.col-card img{filter:brightness(0.75)}
+.col-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:35px;z-index:2;background:linear-gradient(to top,rgba(15,31,56,0.85),transparent)}
+.col-num{font-family:'Cinzel';font-size:11px;color:var(--gold);letter-spacing:3px;margin-bottom:12px;transform:translateY(20px);opacity:0;transition:all 0.5s 0.1s}
+.col-name{font-family:'Cinzel';font-size:22px;margin-bottom:8px;transform:translateY(20px);opacity:0;transition:all 0.5s 0.15s}
+.col-desc{font-size:13px;color:rgba(245,241,232,0.8);line-height:1.6;transform:translateY(20px);opacity:0;transition:all 0.5s 0.2s}
+.col-card:hover .col-num,.col-card:hover .col-name,.col-card:hover .col-desc{transform:translateY(0);opacity:1}
+.col-card:hover img{filter:brightness(0.35)}
+
+.greek-art{background:var(--marble-dark);overflow:hidden}
+.greek-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center}
+.greek-imgs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.greek-main{grid-row:span 2;height:480px;box-shadow:0 20px 50px rgba(27,54,93,0.2)}
+.greek-sub{height:231px;box-shadow:0 15px 40px rgba(27,54,93,0.15)}
+.greek-txt h3{font-family:'Cinzel';font-size:34px;color:var(--blue);margin-bottom:20px;font-weight:400}
+.greek-txt p{color:var(--text-muted);line-height:2;margin-bottom:18px;font-size:15px}
+.greek-quote{margin:25px 0;padding:22px 28px;border-left:3px solid var(--gold);background:rgba(201,169,97,0.06);font-style:italic;color:var(--blue);font-size:15px;line-height:1.8}
+
+.visit{background:var(--marble)}
+.visit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;max-width:1200px;margin:0 auto}
+.v-card{background:white;padding:45px 25px;text-align:center;border:1px solid rgba(201,169,97,0.2);transition:all 0.5s;position:relative;overflow:hidden}
+.v-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.5s}
+.v-card:hover{transform:translateY(-8px);box-shadow:0 25px 50px rgba(27,54,93,0.1);border-color:var(--gold)}
+.v-card:hover::before{transform:scaleX(1)}
+.v-icon{font-size:32px;margin-bottom:20px;color:var(--gold)}
+.v-card h4{font-family:'Cinzel';font-size:16px;color:var(--blue);margin-bottom:12px}
+.v-card p{font-size:13px;color:var(--text-muted);line-height:1.8}
+
+.booking{background:var(--blue-deep);color:var(--marble);padding:80px 60px}
+.booking .section-title{color:var(--marble)}
+.booking-form{max-width:600px;margin:0 auto;display:grid;gap:20px}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group label{font-family:'Cinzel';font-size:12px;letter-spacing:2px;color:var(--gold)}
+.form-group input,.form-group select{padding:14px 18px;border:1px solid rgba(201,169,97,0.3);background:rgba(255,255,255,0.05);color:var(--marble);font-family:'Noto Serif SC';font-size:15px;outline:none;transition:0.3s}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);background:rgba(255,255,255,0.08)}
+.form-group input::placeholder{color:rgba(245,241,232,0.3)}
+.submit-btn{padding:16px;background:var(--gold);color:var(--blue-deep);border:none;font-family:'Cinzel';font-size:14px;letter-spacing:3px;cursor:pointer;transition:0.3s;margin-top:10px}
+.submit-btn:hover{background:var(--gold-light)}
+.form-msg{text-align:center;margin-top:15px;font-size:14px;color:var(--gold);min-height:20px}
+
+footer{background:var(--blue-deep);color:var(--marble);padding:70px 60px 35px}
+.foot-wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.foot-brand h2{font-family:'Cinzel';font-size:22px;margin-bottom:15px;color:var(--gold)}
+.foot-brand p{color:rgba(245,241,232,0.55);line-height:1.8;font-size:13px}
+.foot-col h4{font-family:'Cinzel';font-size:13px;letter-spacing:2px;color:var(--gold);margin-bottom:20px}
+.foot-col ul{list-style:none}
+.foot-col li{margin-bottom:10px}
+.foot-col a{color:rgba(245,241,232,0.55);text-decoration:none;font-size:13px;transition:0.3s}
+.foot-col a:hover{color:var(--gold)}
+.foot-bot{text-align:center;padding-top:35px;border-top:1px solid rgba(201,169,97,0.2);font-family:'Cinzel';font-size:11px;letter-spacing:2px;color:rgba(245,241,232,0.35)}
+
+.reveal{opacity:0;transform:translateY(50px);transition:all 0.9s cubic-bezier(0.77,0,0.175,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}
+
+@media(max-width:968px){section{padding:80px 30px}nav{padding:20px 30px}.about-grid,.greek-wrap{grid-template-columns:1fr}.col-grid{grid-template-columns:1fr}.visit-grid{grid-template-columns:1fr 1fr}.foot-wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.visit-grid,.foot-wrap{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<div class="loader" id="loader"><div class="loader-col"></div><div class="loader-text">THE MET</div></div>
+<div id="progress"></div>
+
+<nav id="navbar">
+  <a href="#" class="logo">THE MET</a>
+  <ul class="nav-links">
+    <li><a href="#about">关于</a></li>
+    <li><a href="#collections">馆藏</a></li>
+    <li><a href="#greek">希腊艺术</a></li>
+    <li><a href="#visit">参观</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="hero-sub">EST. 1870 · NEW YORK</div>
+    <h1 class="hero-title" id="heroTitle">大都会艺术博物馆</h1>
+    <p class="hero-desc">跨越五千年的艺术长河，从古典文明的永恒之美到当代艺术的先锋探索，在这里与人类文明对话</p>
+    <a href="#collections" class="hero-btn">探索馆藏</a>
+  </div>
+  <div class="scroll-ind">↓</div>
+</section>
+
+<section class="about" id="about">
+  <div class="section-head reveal">
+    <span class="section-label">ABOUT THE MUSEUM</span>
+    <h2 class="section-title">艺术的殿堂</h2>
+    <div class="greek-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-img img-box reveal">
+      <img id="about-img" alt="The Met">
+      <div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 80 L20 30 L30 20 L70 20 L80 30 L80 80 Z M25 80 L25 35 L75 35 L75 80 M35 80 L35 50 L45 50 L45 80 M55 80 L55 50 L65 50 L65 80"/></svg></div>
+    </div>
+    <div class="about-text reveal d2">
+      <h3>五千年的文明对话</h3>
+      <p>大都会艺术博物馆坐落于纽约第五大道，是美国最大的艺术博物馆。自1870年创立以来，这里收藏了超过二百万件跨越五千年的艺术珍品。</p>
+      <p>博物馆的建筑本身即是一件艺术品。宏伟的台阶与柱廊让人仿佛置身于古希腊的神庙之中，完美诠释了"艺术殿堂"的真谛。</p>
+      <div class="stats">
+        <div class="stat"><h4 class="counter" data-target="1870">0</h4><span>创立年份</span></div>
+        <div class="stat"><h4 class="counter" data-target="200">0</h4><span>万件藏品</span></div>
+        <div class="stat"><h4 class="counter" data-target="5000">0</h4><span>年历史跨度</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collections" id="collections">
+  <div class="section-head reveal">
+    <span class="section-label">COLLECTIONS</span>
+    <h2 class="section-title">珍贵馆藏</h2>
+    <p class="section-desc">从古代文明到现代大师，探索人类创造力的巅峰之作</p>
+  </div>
+  <div class="col-grid" id="colGrid"></div>
+</section>
+
+<section class="greek-art" id="greek">
+  <div class="section-head reveal">
+    <span class="section-label">GREEK & ROMAN ART</span>
+    <h2 class="section-title">古典之美</h2>
+    <div class="greek-line"></div>
+  </div>
+  <div class="greek-wrap">
+    <div class="greek-imgs reveal">
+      <div class="greek-main img-box"><img id="greek1-img" alt="Greek Sculpture"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M30 80 L30 35 Q30 20 50 20 Q70 20 70 35 L70 80 M40 80 L40 45 Q40 35 50 35 Q60 35 60 45 L60 80 M45 25 Q50 22 55 25"/></svg></div></div>
+      <div class="greek-sub img-box"><img id="greek2-img" alt="Greek Vase"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M35 30 Q30 50 35 70 Q50 80 65 70 Q70 50 65 30 Q50 25 35 30"/><path d="M35 30 L65 30 M38 70 L62 70"/><path d="M45 40 Q50 45 55 40 M40 55 Q50 60 60 55"/></svg></div></div>
+      <div class="greek-sub img-box"><img id="greek3-img" alt="Roman Architecture"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 80 L15 40 L50 20 L85 40 L85 80 M25 80 L25 45 L40 45 L40 80 M60 80 L60 45 L75 45 L75 80 M15 40 L85 40"/></svg></div></div>
+    </div>
+    <div class="greek-txt reveal d2">
+      <h3>希腊与罗马艺术展厅</h3>
+      <p>大都会博物馆拥有西半球最全面的古希腊与古罗马艺术收藏。从新石器时代的基克拉泽斯群岛大理石雕像，到罗马帝国时期的精美马赛克，这里呈现了古典文明的艺术演变。</p>
+      <div class="greek-quote">"认识你自己" —— 德尔斐阿波罗神庙箴言。希腊艺术不仅追求外在的完美比例，更探索人性的深度与灵魂的崇高。</div>
+      <p>展厅中央矗立着罗马时期的大理石雕像，周围环绕着彩绘陶瓶与青铜兵器。金色的灯光映照在白色大理石上，仿佛将观众带回雅典卫城的黄金时代。</p>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="section-head reveal">
+    <span class="section-label">PLAN YOUR VISIT</span>
+    <h2 class="section-title">参观指南</h2>
+    <div class="greek-line"></div>
+  </div>
+  <div class="visit-grid">
+    <div class="v-card reveal"><div class="v-icon">◈</div><h4>开放时间</h4><p>周日至周二<br>10:00 - 17:00<br>周五六延至 21:00</p></div>
+    <div class="v-card reveal d1"><div class="v-icon">◎</div><h4>门票信息</h4><p>成人 $30<br>长者 $22<br>学生 $17<br>12岁以下免费</p></div>
+    <div class="v-card reveal d2"><div class="v-icon">✦</div><h4>交通指南</h4><p>第五大道1000号<br>地铁4/5/6线至86街<br>公交M1/M2/M3/M4</p></div>
+    <div class="v-card reveal d3"><div class="v-icon">❖</div><h4>会员服务</h4><p>无限次免费参观<br>专属预览通道<br>会员专属讲座</p></div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="section-head reveal">
+    <span class="section-label">RESERVATION</span>
+    <h2 class="section-title">预约参观</h2>
+    <div class="greek-line"></div>
+  </div>
+  <form class="booking-form reveal d1" id="bookingForm">
+    <div class="form-group"><label>姓名 / NAME</label><input type="text" name="name" required placeholder="请输入您的姓名"></div>
+    <div class="form-group"><label>邮箱 / EMAIL</label><input type="email" name="email" required placeholder="your@email.com"></div>
+    <div class="form-group"><label>参观日期 / DATE</label><input type="date" name="visit_date" required></div>
+    <div class="form-group"><label>票种 / TICKET</label><select name="ticket_type"><option value="general">成人票 Adult ($30)</option><option value="senior">长者票 Senior ($22)</option><option value="student">学生票 Student ($17)</option><option value="member">会员 Member (Free)</option></select></div>
+    <button type="submit" class="submit-btn">确认预约 SUBMIT</button>
+    <div class="form-msg" id="formMsg"></div>
+  </form>
+</section>
+
+<footer>
+  <div class="foot-wrap">
+    <div class="foot-brand"><h2>THE MET</h2><p>大都会艺术博物馆致力于收藏、保护、展示跨越文化与时代的卓越艺术作品，激发公众的灵感与教育。</p></div>
+    <div class="foot-col"><h4>探索</h4><ul><li><a href="#">馆藏搜索</a></li><li><a href="#">特展预告</a></li><li><a href="#">数字出版物</a></li></ul></div>
+    <div class="foot-col"><h4>参与</h4><ul><li><a href="#">会员加入</a></li><li><a href="#">志愿者计划</a></li><li><a href="#">捐赠支持</a></li></ul></div>
+    <div class="foot-col"><h4>联系</h4><ul><li><a href="#">常见问题</a></li><li><a href="#">媒体中心</a></li><li><a href="#">隐私政策</a></li></ul></div>
+  </div>
+  <div class="foot-bot"> 大都会艺术博物馆 · THE METROPOLITAN MUSEUM OF ART</div>
+</footer>
+
+<script>
+// Loader & Hero
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('hidden');const t=document.getElementById('heroTitle'),txt=t.textContent;t.innerHTML='';txt.split('').forEach((c,i)=>{const s=document.createElement('span');s.className='char';s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=`${2.2+i*0.05}s`;t.appendChild(s);});},2000);});
+
+window.addEventListener('scroll',()=>{const s=document.documentElement.scrollTop/(document.documentElement.scrollHeight-document.documentElement.clientHeight)*100;document.getElementById('progress').style.width=s+'%';document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>100);});
+
+const revObs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('active');});},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+const cntObs=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting){const el=x.target,t=+el.dataset.target,st=t/120;let c=0;const tk=()=>{c+=st;el.textContent=c<t?Math.floor(c):t;if(c<t)requestAnimationFrame(tk);};tk();cntObs.unobserve(el);}});},{threshold:0.5});
+document.querySelectorAll('.counter').forEach(el=>cntObs.observe(el));
+
+// Particles
+const cvs=document.getElementById('particles'),ctx=cvs.getContext('2d');let pts=[],mx=0,my=0;
+function rsz(){cvs.width=window.innerWidth;cvs.height=window.innerHeight;}rsz();window.addEventListener('resize',rsz);
+class Pt{constructor(){this.reset();}reset(){this.x=Math.random()*cvs.width;this.y=Math.random()*cvs.height;this.s=Math.random()*2+0.5;this.vx=(Math.random()-0.5)*0.4;this.vy=(Math.random()-0.5)*0.4;this.o=Math.random()*0.4+0.1;}update(){this.x+=this.vx;this.y+=this.vy;const dx=mx-this.x,dy=my-this.y;if(Math.sqrt(dx*dx+dy*dy)<120){this.x-=dx*0.008;this.y-=dy*0.008;}if(this.x<0||this.x>cvs.width||this.y<0||this.y>cvs.height)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.s,0,Math.PI*2);ctx.fillStyle=`rgba(201,169,97,${this.o})`;ctx.fill();}}
+for(let i=0;i<70;i++)pts.push(new Pt());function anm(){ctx.clearRect(0,0,cvs.width,cvs.height);pts.forEach(p=>{p.update();p.draw();});requestAnimationFrame(anm);}anm();window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){e.preventDefault();document.querySelector(this.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});}));
+
+// ========== API 交互 ==========
+async function loadCollections(){try{const r=await fetch('/api/collections'),j=await r.json(),g=document.getElementById('colGrid');if(!j.data)return;g.innerHTML=j.data.map((c,i)=>`<div class="col-card img-box reveal ${i%3===1?'d1':i%3===2?'d2':''}"><img src="${c.image_url}" alt="${c.title}" onload="this.classList.add('loaded')" onerror="this.style.display='none'"><div class="img-fallback"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><circle cx="50" cy="35" r="15"/><path d="M35 80 Q50 50 65 80 M30 80 L70 80"/></svg></div><div class="col-overlay"><div class="col-num">0${c.id}</div><h3 class="col-name">${c.title}</h3><p class="col-desc">${c.description}</p></div></div>`).join('');g.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));}catch(e){console.error(e);}}
+
+async function loadGreekImages(){const qs=[{id:'greek1-img',q:'marble statue greek roman'},{id:'greek2-img',q:'greek vase amphora'},{id:'greek3-img',q:'roman architecture temple'}];for(const item of qs){try{const s=await fetch(`/api/met/search?q=${encodeURIComponent(item.q)}`),j=await s.json();if(j.data?.objectIDs?.length){const o=await(await fetch(`/api/met/object/${j.data.objectIDs[0]}`)).json();const u=o.data?.primaryImageSmall||o.data?.primaryImage;if(u){const img=document.getElementById(item.id);img.src=u;img.onload=()=>img.classList.add('loaded');}}}catch(e){console.log('fallback for',item.id);}}}
+
+document.getElementById('bookingForm').addEventListener('submit',async(e)=>{e.preventDefault();const f=e.target,d={name:f.name.value,email:f.email.value,visit_date:f.visit_date.value,ticket_type:f.ticket_type.value};const m=document.getElementById('formMsg');m.textContent='提交中...';try{const r=await fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(j.success){m.textContent=`预约成功！预约号：#${j.bookingId}`;m.style.color='#4ade80';f.reset();}else{m.textContent='失败：'+j.error;m.style.color='#f87171';}}catch(err){m.textContent='网络错误';m.style.color='#f87171';}});
+
+document.addEventListener('DOMContentLoaded',()=>{loadCollections();loadGreekImages();fetch('/api/met/search?q=metropolitan museum exterior facade').then(r=>r.json()).then(async j=>{if(j.data?.objectIDs?.length){const o=await(await fetch(`/api/met/object/${j.data.objectIDs[0]}`)).json();const u=o.data?.primaryImageSmall;if(u){const img=document.getElementById('about-img');img.src=u;img.onload=()=>img.classList.add('loaded');}}}).catch(()=>{});});
+</script>
+</body>
+</html>
